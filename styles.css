@@ -346,6 +346,25 @@ footer {
   margin-bottom: 0;
 }
 
+.about-label {
+  font-family: "barlow", "Barlow", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #888070;
+  margin-bottom: 16px !important;
+}
+
+.about-sign {
+  font-family: "barlow", "Barlow", sans-serif;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  color: #1a1208 !important;
+  margin-top: 12px;
+  letter-spacing: 0.04em;
+}
+
 /* ============================================
    MOBILE
    ============================================ */
