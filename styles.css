@@ -326,19 +326,24 @@ footer {
 .about-page h1 {
   font-family: "barlow", "Barlow", sans-serif;
   font-weight: 900;
-  font-size: 48px;
+  font-size: clamp(26px, 3.5vw, 44px);
   text-transform: uppercase;
-  line-height: 1.0;
-  margin-bottom: 32px;
+  line-height: 1.05;
+  margin-bottom: 36px;
+  color: #1a1208;
 }
 
 .about-page p {
   font-family: "barlow", "Barlow", sans-serif;
   font-weight: 400;
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.75;
   color: #444030;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+}
+
+.about-page p:last-child {
+  margin-bottom: 0;
 }
 
 /* ============================================
