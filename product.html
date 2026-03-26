@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proudly Average</title>
+  <link rel="stylesheet" href="https://use.typekit.net/wfh3dbx.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <nav>
+      <a href="index.html" class="nav-left back-btn">←</a>
+      <a href="index.html" class="nav-center">
+        <img src="assets/logo-nav.svg" alt="Proudly Average" class="nav-logo">
+      </a>
+      <a href="#" class="nav-right" aria-label="Cart">
+        <img src="assets/cart-icon.svg" alt="Cart" class="cart-icon">
+      </a>
+    </nav>
+  </header>
+
+  <!-- PRODUCT DETAIL -->
+  <main class="product-page">
+    <div class="product-page-image">
+      <img id="product-img" src="" alt="">
+    </div>
+    <div class="product-page-info">
+      <h1 id="product-title" class="product-page-title"></h1>
+      <p id="product-price" class="product-page-price"></p>
+      <button class="btn-buy">Buy Now</button>
+      <div id="product-specs" class="product-page-specs"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      <a href="#">Refund</a>
+      <a href="#">Shipping</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy</a>
+    </div>
+    <div class="footer-right">More soon...</div>
+  </footer>
+
+  <script>
+    const products = {
+      'hat': {
+        name: 'hat #001',
+        title: 'The Most Average Hat of All Time.',
+        price: '$37.42',
+        img: 'assets/hat.svg',
+        specs: [
+          'Made in the USA',
+          '4" Low Profile Pinch Front Crown',
+          '2½" Turn Down Brim',
+          'Unlined',
+          'One Size'
+        ]
+      },
+      'hoodie': {
+        name: 'Hoodie #001',
+        title: 'The Most Average Hoodie in Existence.',
+        price: '$89.73',
+        img: 'assets/hoodie.svg',
+        specs: [
+          '80% Cotton, 20% Polyester',
+          'Oversized Fit',
+          'Kangaroo Pocket',
+          'Ribbed Cuffs and Hem',
+          'Made in USA'
+        ]
+      },
+      'sweats': {
+        name: 'Sweats #001',
+        title: 'Officially the World\'s Most Average Sweatpants.',
+        price: '$67.19',
+        img: 'assets/sweats.svg',
+        specs: [
+          '80% Cotton, 20% Polyester',
+          'Tapered Leg',
+          'Elastic Waistband with Drawstring',
+          'Ribbed Ankle Cuffs',
+          'Made in USA'
+        ]
+      },
+      'billiards-tee': {
+        name: 'Billiards Tee #001',
+        title: 'A Tee Shirt. For People Who Play Pool. That\'s It.',
+        price: '$42.88',
+        img: 'assets/billiards-tee.svg',
+        specs: [
+          '100% Cotton',
+          'Regular Fit',
+          'Screen Printed Graphic',
+          'Crew Neck',
+          'Made in USA'
+        ]
+      },
+      'run-club-tee': {
+        name: 'Run Club Tee #001',
+        title: 'The Most Average Run of Your Life. Documented.',
+        price: '$38.14',
+        img: 'assets/run-club-tee.svg',
+        specs: [
+          '100% Cotton',
+          'Regular Fit',
+          'Crew Neck',
+          'Unisex Sizing',
+          'Made in USA'
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const product = products[id];
+
+    if (product) {
+      document.title = product.name + ' — Proudly Average';
+      document.getElementById('product-img').src = product.img;
+      document.getElementById('product-img').alt = product.name;
+      document.getElementById('product-title').textContent = product.title;
+      document.getElementById('product-price').textContent = product.price;
+      const specsEl = document.getElementById('product-specs');
+      product.specs.forEach(spec => {
+        const p = document.createElement('p');
+        p.textContent = spec;
+        specsEl.appendChild(p);
+      });
+    } else {
+      // Redirect to store if invalid product
+      window.location.href = 'index.html';
+    }
+  </script>
+
+</body>
+</html>
